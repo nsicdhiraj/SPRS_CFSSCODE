@@ -726,25 +726,6 @@ public partial class appAdministrator_NewUnitRegistrationStep6Online : System.We
         if (Convert.ToDecimal(txtTurnover.Text) > 0)
         {
 
-            //if (object.Equals(Session["CompanyId"], null))
-            //{
-            //    if (txtPan.Text != "" && txtUAM.Text != "")
-            //    {
-            //        DataSet dss = new DataSet();
-            //        dss = CheckCompanyStatus_PAN_UAM(txtPan.Text.ToString(), txtUAM.Text.ToString());
-            //        fStatus = Convert.ToInt32(dss.Tables[0].Rows[0]["fGPtbl_ApplicationType"].ToString());
-            //        CompanyId = Convert.ToInt32(dss.Tables[0].Rows[0]["fGPtbl_Company_Id"].ToString());
-
-            //        Session["CompanyId"] = CompanyId;
-            //    }
-            //}
-            //else
-            //{
-            //    CompanyId = Convert.ToInt32(Session["CompanyId"]);
-
-            //}
-
-
             DataSet ds = new DataSet();
             int PaymentStatus = 0;
             ds = CheckCompanyPaymentStatus(CompanyId);
@@ -922,7 +903,7 @@ public partial class appAdministrator_NewUnitRegistrationStep6Online : System.We
             dsLastYT = FetchCompany_LastYearTurnOver(CompanyId);
             decimal LYTurnOver = 0;
             LYTurnOver = Convert.ToDecimal(dsLastYT.Tables[0].Rows[0]["PaymentStatus"].ToString());
-
+            
             if (LYTurnOver == 420)
             {
                 txtTurnover.Enabled = true;
@@ -934,7 +915,7 @@ public partial class appAdministrator_NewUnitRegistrationStep6Online : System.We
             {
                 txtTurnover.Text = LYTurnOver.ToString();
                 txtTurnover.Enabled = false;
-                lblpopmsg.Text = "Please Enter Turnover";
+                //lblpopmsg.Text = "Please Enter Turnover";
                 ModalPopupExtender2.Show();
                 return;
             }

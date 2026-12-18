@@ -280,8 +280,8 @@ public partial class appAdministrator_CFSS_PaymentVerification : System.Web.UI.P
 
                     pnlInspectionAgency.Visible = true;
                     lblInspectionFee.Text = ds.Tables[0].Rows[0]["TotalPaid_Ins"].ToString();
-                    lblInspectionTax.Text = ds.Tables[0].Rows[0]["Bank_Ledgername"].ToString();
-                    lblInspectionPaymentMode.Text = ds.Tables[0].Rows[0]["TotalTaxPaid_Ins"].ToString();
+                    lblInspectionTax.Text = ds.Tables[0].Rows[0]["TotalTaxPaid_Ins"].ToString(); 
+                    lblInspectionPaymentMode.Text = ds.Tables[0].Rows[0]["fGPtbl_PD_PaymentType_inspection"].ToString();
                     lblInspectionTranNumber.Text = ds.Tables[0].Rows[0]["UTRNUMBER_Ins"].ToString();
                     lblInspectionBankName.Text = ds.Tables[0].Rows[0]["fGPtbl_PD_BankName_inspection"].ToString();
                     lblInspectionBranchname.Text = ds.Tables[0].Rows[0]["fGPtbl_PD_BankBranch_inspection"].ToString();

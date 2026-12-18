@@ -80,8 +80,8 @@ public class CFSSService
 
             ServicePointManager.SecurityProtocol =
                 SecurityProtocolType.Tls12 |
-                SecurityProtocolType.Tls11 |
-                SecurityProtocolType.Tls13;
+                SecurityProtocolType.Tls11;
+            //| SecurityProtocolType.Tls13
 
             var client = new RestClient(url);
             client.Authenticator = new HttpBasicAuthenticator(user, pass);
@@ -133,8 +133,8 @@ public class CFSSService
 
         ServicePointManager.SecurityProtocol =
             SecurityProtocolType.Tls12 |
-            SecurityProtocolType.Tls11 |
-            SecurityProtocolType.Tls13;
+            SecurityProtocolType.Tls11 ; 
+        //| SecurityProtocolType.Tls13
 
         var client = new RestClient(url);
         client.Authenticator = new HttpBasicAuthenticator(user, pass);
@@ -1035,8 +1035,8 @@ private static string GetString(DataRow row, string column)
 
         ServicePointManager.SecurityProtocol =
             SecurityProtocolType.Tls12 |
-            SecurityProtocolType.Tls11 |
-            SecurityProtocolType.Tls13;
+            SecurityProtocolType.Tls11;
+        //| SecurityProtocolType.Tls13
 
         var client = new RestClient(URL);
         client.Authenticator = new HttpBasicAuthenticator(user, pass);
@@ -1157,8 +1157,8 @@ private static string GetString(DataRow row, string column)
 
             ServicePointManager.SecurityProtocol =
                 SecurityProtocolType.Tls12 |
-                SecurityProtocolType.Tls11 |
-                SecurityProtocolType.Tls13;
+                SecurityProtocolType.Tls11;
+            //| SecurityProtocolType.Tls13
 
             var client = new RestClient(APIUrl);
             client.Authenticator =
@@ -1492,8 +1492,8 @@ private static string GetString(DataRow row, string column)
 
             ServicePointManager.SecurityProtocol =
                 SecurityProtocolType.Tls12 |
-                SecurityProtocolType.Tls11 |
-                SecurityProtocolType.Tls13;
+                SecurityProtocolType.Tls11;
+            //| SecurityProtocolType.Tls13
 
             var client = new RestClient(url);
             client.Authenticator = new HttpBasicAuthenticator(userName, password);

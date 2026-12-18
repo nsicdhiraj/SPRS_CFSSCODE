@@ -72,7 +72,8 @@ public partial class appAdministrator_Home : System.Web.UI.Page
 
 
     protected void Page_Load(object sender, EventArgs e)
-    {
+    { 
+
         if (Session["ifGPtbl_MU_EncryptedPwdStatus"] != null)
         {
             ifGPtbl_MU_EncryptedPwdStatus = Convert.ToInt32(Session["ifGPtbl_MU_EncryptedPwdStatus"]);

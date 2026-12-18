@@ -3570,7 +3570,7 @@ public partial class appAdministrator_NewUnitRegistration_CFSS : System.Web.UI.P
             else
             {
                 dsComp = obj.FetchCompanyUAM_PAN_CFSS(CompanyId);
-                CFSSUNITID = Convert.ToInt32(dsComp.Tables[0].Rows[0]["CFSSUnitID"].ToString());
+               // CFSSUNITID = Convert.ToInt32(dsComp.Tables[0].Rows[0]["CFSSUnitID"].ToString());
             }
         }
 
@@ -3663,9 +3663,10 @@ public partial class appAdministrator_NewUnitRegistration_CFSS : System.Web.UI.P
         string AppMessage;
         //string result = service.ProcessPayment(company_Id, FormType, apiUrl, "Fresh");
         string result = service.ProcessPayment_Updated(company_Id, FormType, apiUrl, "Fresh", "Advance", out AppMessage);
+          */
+
+
         
-        if (result == "SUCCESS")
-        {
             if (tblId == 1)
             {
                 Response.Redirect("NewUnitRegistration_CFSS.aspx?StatusR=1");
@@ -3678,14 +3679,10 @@ public partial class appAdministrator_NewUnitRegistration_CFSS : System.Web.UI.P
             {
                 Response.Redirect("NewUnitRegistration_CFSS.aspx?StatusR=3");
             }
-        }
-        else
-        {
-            lblMsg.Text = "Payment Response failed from CFSS Server. Please try again or contact support.";
-            lblMsg.ForeColor = System.Drawing.Color.Red;
-        }
+        
+        
          
-        */
+      
         #endregion
 
 
