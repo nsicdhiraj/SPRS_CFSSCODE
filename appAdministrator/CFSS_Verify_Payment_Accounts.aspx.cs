@@ -94,10 +94,10 @@ public partial class appAdministrator_Verify_Payment_Accounts_CFSS :  System.Web
 
             int companyId = Convert.ToInt32(args[0]);
             int formType = Convert.ToInt32(args[1]);
-
+            int PID = Convert.ToInt32(args[2]);
             Response.Redirect(
                 "CFSS_PaymentVerification.aspx?CompanyId=" + companyId +
-                "&FormType=" + formType + "&App=PendingApp");
+                "&FormType=" + formType + "&App=PendingApp" + "&PID=" + PID);
         }
     }
 
@@ -109,10 +109,11 @@ public partial class appAdministrator_Verify_Payment_Accounts_CFSS :  System.Web
 
             int companyId = Convert.ToInt32(args[0]);
             int formType = Convert.ToInt32(args[1]);
+            int PID= Convert.ToInt32(args[2]);
 
             Response.Redirect(
                 "CFSS_PaymentVerification.aspx?CompanyId=" + companyId +
-                "&FormType=" + formType + "&App=FilledApp");
+                "&FormType=" + formType + "&App=FilledApp" + "&PID=" + PID);
         }
     }
 

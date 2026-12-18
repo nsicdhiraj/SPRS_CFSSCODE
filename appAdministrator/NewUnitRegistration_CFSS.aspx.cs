@@ -3557,9 +3557,9 @@ public partial class appAdministrator_NewUnitRegistration_CFSS : System.Web.UI.P
         else
         {
             string json = CFSSService.GetUnitDetailJson_R_RA(CompanyId);
-
+             
             string errorMessage;
-            bool isSuccess = obj.PostUnitDetailsToCFSS(CompanyId, json, out errorMessage);
+            bool isSuccess = obj.PostUnitDetailsToCFSS_updated(CompanyId, json, out CFSSUNITID ,out errorMessage);
 
             if (!isSuccess)
             {
@@ -3567,11 +3567,13 @@ public partial class appAdministrator_NewUnitRegistration_CFSS : System.Web.UI.P
                 lblMsg.ForeColor = System.Drawing.Color.Red;
                 return;
             }
-            else
-            {
-                dsComp = obj.FetchCompanyUAM_PAN_CFSS(CompanyId);
-               // CFSSUNITID = Convert.ToInt32(dsComp.Tables[0].Rows[0]["CFSSUnitID"].ToString());
-            }
+            //else
+            //{
+            //    string CFSSUNITID = cfssUnitID;
+
+            //    dsComp = obj.FetchCompanyUAM_PAN_CFSS(CompanyId);
+            //   CFSSUNITID = CFSSUNITID;
+            //}
         }
 
         #endregion
@@ -3699,6 +3701,12 @@ public partial class appAdministrator_NewUnitRegistration_CFSS : System.Web.UI.P
         //{
         //    Response.Redirect("NewUnitRegistration_CFSS.aspx?StatusR=3");
         //}
+    }
+    public class CFSSResponse_CFSSUNITID
+    {
+        public bool success { get; set; }
+        public string message { get; set; }
+        public string CFSSUnitID { get; set; }
     }
 
     public DataSet Company_PANnoCheck_Modified(string PANno, int ConstitutionId, string AadhaarNo)

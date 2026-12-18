@@ -1478,7 +1478,7 @@ private static string GetString(DataRow row, string column)
     {
         errorMessage = string.Empty;
 
-        try  
+        try
         {
             string userName = ConfigurationManager.AppSettings["CFSS_API_UserName"];
             string password = ConfigurationManager.AppSettings["CFSS_API_Password"];
@@ -1499,9 +1499,9 @@ private static string GetString(DataRow row, string column)
             client.Authenticator = new HttpBasicAuthenticator(userName, password);
 
             var request = new RestRequest("", Method.POST);
-            request.AddHeader("Content-Type", "application/json"); 
-            request.AddParameter("application/json", json, ParameterType.RequestBody); 
-            IRestResponse response = client.Execute(request); 
+            request.AddHeader("Content-Type", "application/json");
+            request.AddParameter("application/json", json, ParameterType.RequestBody);
+            IRestResponse response = client.Execute(request);
             if (response.IsSuccessful && !string.IsNullOrEmpty(response.Content))
             {
                 SaveUnitDetailsResponse(response.Content, company_Id);
@@ -1509,7 +1509,7 @@ private static string GetString(DataRow row, string column)
             }
             else
             {
-                errorMessage = "CFSS API failed: " + response.Content; 
+                errorMessage = "CFSS API failed: " + response.Content;
                 SaveErrorLog(company_Id, response.Content,
                     "Unit Details Response failed from CFSS Server.");
                 return false;
@@ -1519,6 +1519,91 @@ private static string GetString(DataRow row, string column)
         {
             errorMessage = ex.Message;
             SaveErrorLog(company_Id, ex.ToString(), "Exception in CFSS API call");
+            return false;
+        }
+    }
+
+    public class CFSSUnitPostingResponse
+    {
+        public bool success { get; set; }
+        public string message { get; set; }
+        public int CFSSUnitID { get; set; }
+    }
+
+    public bool PostUnitDetailsToCFSS_updated(int company_Id, string json,
+    out int cfssUnitID, out string errorMessage)
+    {
+        cfssUnitID = 0;
+        errorMessage = string.Empty;
+
+        try
+        {
+            string userName = ConfigurationManager.AppSettings["CFSS_API_UserName"];
+            string password = ConfigurationManager.AppSettings["CFSS_API_Password"];
+            string url = ConfigurationManager.AppSettings["CFSS_UNITPostingAPIUrl"];
+
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                errorMessage = "JSON is empty.";
+                return false;
+            }
+
+            ServicePointManager.SecurityProtocol =
+                SecurityProtocolType.Tls12 |
+                SecurityProtocolType.Tls11;
+
+            var client = new RestClient(url);
+            client.Authenticator = new HttpBasicAuthenticator(userName, password);
+
+            var request = new RestRequest("", Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddParameter("application/json", json, ParameterType.RequestBody);
+
+            IRestResponse response = client.Execute(request);
+
+            if (response.IsSuccessful && !string.IsNullOrEmpty(response.Content))
+            {
+                CFSSUnitPostingResponse result =
+                    JsonConvert.DeserializeObject<CFSSUnitPostingResponse>(
+                        response.Content);
+
+                if (result != null && result.success)
+                {
+                    cfssUnitID = result.CFSSUnitID;
+
+                    SaveUnitDetailsResponse(response.Content, company_Id);
+
+                    return true;
+                }
+                else
+                {
+                    errorMessage = result != null
+                        ? result.message
+                        : "Invalid CFSS API response.";
+
+                    SaveErrorLog(company_Id, response.Content,
+                        "Unit Details Response failed from CFSS Server.");
+
+                    return false;
+                }
+            }
+            else
+            {
+                errorMessage = "CFSS API failed: " + response.Content;
+
+                SaveErrorLog(company_Id, response.Content,
+                    "Unit Details Response failed from CFSS Server.");
+
+                return false;
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+
+            SaveErrorLog(company_Id, ex.ToString(),
+                "Exception in CFSS API call");
+
             return false;
         }
     }

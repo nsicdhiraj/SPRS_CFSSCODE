@@ -265,6 +265,7 @@
                     </ItemTemplate>
                 </asp:TemplateField>
 
+                 <asp:BoundField DataField="fGPtbl_PD_Id" HeaderText="fGPtbl_PD_Id" Visible="false" />
 
                 <asp:BoundField DataField="CompanyName" HeaderText="Company Name" />
 
@@ -297,7 +298,7 @@
                             Text="Verify"
                             CssClass="grid-view-button"
                             CommandName="ViewPayment"
-                            CommandArgument='<%# Eval("CompanyId") + "|" + Eval("FormType") %>'>
+                            CommandArgument='<%# Eval("CompanyId") + "|" + Eval("FormType")  + "|" + Eval("fGPtbl_PD_Id")%>'>
         </asp:LinkButton>
                     </ItemTemplate>
                 </asp:TemplateField>
@@ -327,41 +328,7 @@
                     </ItemTemplate>
                 </asp:TemplateField>
 
-                       <%-- <asp:BoundField DataField="CompanyName" HeaderText="Company Name" />
-
-        <asp:BoundField DataField="CompStatus" HeaderText="Application Type" />
-
-        <asp:BoundField DataField="LastYearTurnover" HeaderText="Last Year Turnover" />
-
-        <asp:BoundField DataField="TotalFee" HeaderText="Total Fee" />
-
-        <asp:BoundField DataField="TotalServiceTax" HeaderText="Total GST" />
-
-        <asp:BoundField DataField="TotalPaid" HeaderText="Amount Paid" />
-
-        <asp:BoundField DataField="TotalTaxPaid" HeaderText="GST Paid" />
-
-        <asp:BoundField DataField="PendingAmount" HeaderText="Pending Amount" />
-
-       
-
-        <asp:BoundField DataField="ExcessAmount" HeaderText="Excess Amount" />
-
-       
-
-        <asp:BoundField DataField="PaymentStatus" HeaderText="Payment Status" />
-
-       
-        <asp:TemplateField HeaderText="Verify Payment Details">
-            <ItemTemplate>
-                <asp:LinkButton ID="lnkPaymentDetails" runat="server"
-                    Text="Verify"
-                    CssClass="grid-view-button"
-                    CommandName="ViewPayment"
-                    CommandArgument='<%# Eval("CompanyId") + "|" + Eval("FormType") %>'>
-</asp:LinkButton>
-            </ItemTemplate>
-        </asp:TemplateField>--%>
+                       <asp:BoundField DataField="fGPtbl_PD_Id" HeaderText="fGPtbl_PD_Id" Visible="false" />
                 <asp:BoundField DataField="fGPtbl_Company_Name" HeaderText="Company Name" />
 
                 <asp:BoundField DataField="AppType" HeaderText="Application Type" />
@@ -393,7 +360,7 @@
                             Text="Verify"
                             CssClass="grid-view-button"
                             CommandName="ViewPayment"
-                            CommandArgument='<%# Eval("fGPtbl_CUnit_CompanyId") + "|" + Eval("Formtype") %>'>
+                            CommandArgument='<%# Eval("fGPtbl_CUnit_CompanyId") + "|" + Eval("Formtype") + "|" + Eval("fGPtbl_PD_Id") %>'>
         </asp:LinkButton>
                     </ItemTemplate>
                 </asp:TemplateField> 

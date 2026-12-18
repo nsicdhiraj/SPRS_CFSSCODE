@@ -30,6 +30,7 @@ public partial class appAdministrator_CFSS_PaymentVerification : System.Web.UI.P
     int UserId, RoleId, DepartmentId;
     int CompanyId = 0;
     int FormType = 0;
+    int PID = 0;
     string AppType, UserFullName;
     string strUAM;
     string strPAN;
@@ -62,12 +63,13 @@ public partial class appAdministrator_CFSS_PaymentVerification : System.Web.UI.P
         int.TryParse(Request.QueryString["CompanyId"], out CompanyId);
         int.TryParse(Request.QueryString["FormType"], out FormType);
         AppType = Request.QueryString["App"] ?? string.Empty;
+        int.TryParse(Request.QueryString["PID"], out PID);
 
         if (!Page.IsPostBack)
         {
             if (AppType == "PendingApp")
             {
-                BindPaymentDetails(CompanyId, FormType);
+                BindPaymentDetails(CompanyId, FormType, PID);
             }
             if (AppType == "FilledApp")
             {
@@ -214,7 +216,7 @@ public partial class appAdministrator_CFSS_PaymentVerification : System.Web.UI.P
         Response.Redirect("CFSS_Verify_Payment_Accounts.aspx");
     }
 
-    private void BindPaymentDetails(int companyId, int formType)
+    private void BindPaymentDetails(int companyId, int formType, int PID)
     {
         using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["DBConnectionString"].ConnectionString))
         {
@@ -223,6 +225,7 @@ public partial class appAdministrator_CFSS_PaymentVerification : System.Web.UI.P
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@CompanyId", companyId);
                 cmd.Parameters.AddWithValue("@FormType", formType);
+                cmd.Parameters.AddWithValue("@PID", PID);
 
                 SqlDataAdapter da = new SqlDataAdapter(cmd);
                 DataSet ds = new DataSet();
